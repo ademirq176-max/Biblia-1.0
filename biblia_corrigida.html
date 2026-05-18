@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Bíblia Sagrada Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root, [data-tema="escuro"] {
+            --bg-principal: rgba(10, 20, 40, 0.65); --bg-card: rgba(15, 28, 50, 0.5); --bg-select: rgba(20, 35, 60, 0.55);
+            --texto-primario: #edeae2; --texto-dourado: #e2c07a; --dourado-claro: #f0d89c; --borda: rgba(226, 192, 122, 0.3);
+            --borda-brilho: rgba(255, 255, 255, 0.08); --sombra: 0 10px 40px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+            --sombra-card: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            --bg-body: #050d18; --texto-secundario: #b0ada0; --bg-hover: rgba(226, 192, 122, 0.1);
+            --bg-textarea: rgba(20, 35, 60, 0.6); --bg-header: rgba(10, 20, 40, 0.7);
+            --bg-spinner-borda: rgba(40, 55, 80, 0.6); --scrollbar-thumb: #2a3a55;
+            --bg-popover: rgba(25, 38, 60, 0.9); --bg-resultado-hover: rgba(226, 192, 122, 0.15);
+            --texto-destaque-busca: #f4d03f; --glass-blur: blur(18px);
+            --gradiente-body: linear-gradient(160deg, #050d18 0%, #0a1830 30%, #060f20 100%);
+            --card-dia-bg: linear-gradient(135deg, rgba(25, 40, 65, 0.7) 0%, rgba(15, 28, 50, 0.5) 100%);
+            --overlay-escuro: rgba(5, 13, 24, 0.5);
+        }
+        [data-tema="claro"] {
+            --bg-principal: rgba(255, 255, 255, 0.65); --bg-card: rgba(248, 246, 241, 0.6); --bg-select: rgba(241, 239, 231, 0.65);
+            --texto-primario: #2a2218; --texto-dourado: #b8952e; --dourado-claro: #c9a84c; --borda: rgba(184, 149, 46, 0.3);
+            --borda-brilho: rgba(0, 0, 0, 0.03); --sombra: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            --sombra-card: 0 4px 20px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            --bg-body: #f5f0e8; --texto-secundario: #6b6560; --bg-hover: rgba(184, 149, 46, 0.08); --bg-textarea: rgba(248, 246, 241, 0.7);
+            --bg-header: rgba(255, 255, 255, 0.75); --bg-spinner-borda: rgba(213, 206, 189, 0.7); --scrollbar-thumb: #d5cebd;
+            --bg-popover: rgba(255, 255, 255, 0.95); --bg-resultado-hover: rgba(184, 149, 46, 0.1); --texto-destaque-busca: #b8952e;
+            --glass-blur: blur(14px); --gradiente-body: linear-gradient(160deg, #f5f0e8 0%, #efe8d8 50%, #e8e0cd 100%);
+            --card-dia-bg: linear-gradient(135deg, rgba(241, 239, 231, 0.8) 0%, rgba(248, 246, 241, 0.6) 100%); --overlay-escuro: rgba(245, 240, 232, 0.1);
+        }
+        [data-tema="sepia"] {
+            --bg-principal: rgba(244, 236, 216, 0.7); --bg-card: rgba(250, 243, 224, 0.6); --bg-select: rgba(239, 229, 207, 0.65);
+            --texto-primario: #433d2b; --texto-dourado: #8b7342; --dourado-claro: #a58b52; --borda: rgba(139, 115, 66, 0.35);
+            --borda-brilho: rgba(255, 255, 255, 0.4); --sombra: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            --sombra-card: 0 4px 20px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            --bg-body: #e8dcc4; --texto-secundario: #6b624a; --bg-hover: rgba(139, 115, 66, 0.08); --bg-textarea: rgba(250, 243, 224, 0.7);
+            --bg-header: rgba(244, 236, 216, 0.8); --bg-spinner-borda: rgba(196, 184, 150, 0.7); --scrollbar-thumb: #c4b896;
+            --bg-popover: rgba(254, 249, 237, 0.95); --bg-resultado-hover: rgba(139, 115, 66, 0.1); --texto-destaque-busca: #8b7342;
+            --glass-blur: blur(14px); --gradiente-body: linear-gradient(160deg, #e8dcc4 0%, #e0d2b4 50%, #d8caa8 100%);
+            --card-dia-bg: linear-gradient(135deg, rgba(239, 229, 207, 0.8) 0%, rgba(250, 243, 224, 0.6) 100%); --overlay-escuro: rgba(232, 220, 196, 0.1);
+        }
+        [data-tema="personalizado"] { --glass-blur: blur(16px); }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-user-select: none; user-select: none; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 10px; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif; color: var(--texto-primario);
+            height: 100vh; height: 100dvh; display: flex; justify-content: center; align-items: center;
+            overflow: hidden; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;
+            background: var(--gradiente-body);
+        }
+
+        .splash-screen {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(160deg, #050d18 0%, #0a1830 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 9999; transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s;
+        }
+        .splash-screen.oculto { opacity: 0; visibility: hidden; pointer-events: none; }
+        .splash-screen .splash-icone { font-size: 4.5rem; filter: drop-shadow(0 10px 25px rgba(226, 192, 122, 0.4)); animation: flutuarSplash 2.5s ease-in-out infinite; }
+        @keyframes flutuarSplash { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        .splash-screen h2 { color: #e2c07a; font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 700; margin-top: 16px; letter-spacing: 2px; }
+        .splash-screen .splash-sub { color: #b0ada0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 4px; margin-top: 6px; font-weight: 500; }
+
+        .app-container {
+            width: 100%; max-width: 430px; height: 100%; background: var(--bg-principal);
+            backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+            display: flex; flex-direction: column; overflow: hidden;
+            box-shadow: var(--sombra), inset 0 0 0 1px var(--borda-brilho); position: relative; z-index: 1;
+        }
+        .app-container::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: var(--overlay-escuro); z-index: 0; pointer-events: none; }
+
+        .app-header {
+            background: var(--bg-header); border-bottom: 1px solid var(--borda); padding: 14px 16px;
+            display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 10;
+        }
+        .header-titulo { display: flex; align-items: center; gap: 10px; }
+        .header-titulo .logo-p { font-size: 1.8rem; filter: drop-shadow(0 4px 8px rgba(226,192,122,0.3)); }
+        .header-titulo h1 { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700; color: var(--texto-dourado); letter-spacing: 0.5px; }
+        .botoes-acoes-header { display: flex; gap: 6px; }
+        .btn-header-acao {
+            background: var(--bg-select); border: 1px solid var(--borda); color: var(--texto-dourado);
+            width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; cursor: pointer; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-header-acao:active { transform: scale(0.92); background: var(--bg-hover); }
+
+        .main-content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+        .card-versiculo-dia {
+            background: var(--card-dia-bg); border: 1px solid var(--borda); border-radius: 20px;
+            padding: 16px; text-align: center; box-shadow: var(--sombra-card); cursor: pointer; transition: transform 0.2s;
+        }
+        .card-versiculo-dia:active { transform: scale(0.98); }
+        .card-versiculo-dia .rotulo { font-size: 0.65rem; font-weight: 700; color: var(--texto-dourado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+        .card-versiculo-dia .texto-dia { font-family: 'Merriweather', serif; font-size: 0.95rem; font-style: italic; line-height: 1.6; margin-bottom: 6px; color: var(--texto-primario); }
+        .card-versiculo-dia .ref-dia { font-size: 0.8rem; font-weight: 700; color: var(--dourado-claro); }
+
+        .controles-superior { display: flex; gap: 8px; flex-shrink: 0; }
+        .seletor-grupo { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .seletor-grupo label { font-size: 0.6rem; font-weight: 700; color: var(--dourado-claro); text-transform: uppercase; letter-spacing: 1.5px; padding-left: 2px; }
+        .seletor-grupo select {
+            width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borda); background: var(--bg-select);
+            font-size: 0.85rem; font-weight: 600; color: var(--texto-primario); appearance: none; -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e2c07a' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 12px center; cursor: pointer; outline: none; box-shadow: var(--sombra-card);
+        }
+        .seletor-grupo select:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .texto-biblico {
+            background: var(--bg-card); border-radius: 20px; padding: 20px 16px; border: 1px solid var(--borda);
+            box-shadow: var(--sombra-card); flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 180px;
+        }
+        .estado-vazio { text-align: center; padding: 40px 20px; color: var(--texto-secundario); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .estado-vazio span { font-size: 2.2rem; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)); }
+        .estado-vazio p { font-size: 0.9rem; line-height: 1.5; font-weight: 500; }
+
+        .versiculo { 
+            font-size: 1.05rem; 
+            line-height: 1.9; 
+            margin-bottom: 14px; 
+            padding: 6px 10px; 
+            border-left: 3px solid transparent; 
+            border-radius: 0 10px 10px 0; 
+            transition: all 0.2s ease; 
+            display: block; 
+            text-align: justify; 
+            -webkit-user-select: text; 
+            user-select: text; 
+        }
+        .versiculo .num { 
+            font-size: 0.75rem; 
+            font-weight: 800; 
+            color: var(--texto-dourado); 
+            background: var(--bg-select); 
+            border-radius: 6px; 
+            padding: 2px 6px; 
+            margin-right: 8px; 
+            display: inline-block; 
+            cursor: pointer; 
+            border: 1px solid rgba(226,192,122,0.2); 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15); 
+            -webkit-user-select: none; 
+            user-select: none; 
+            vertical-align: middle;
+        }
+        .versiculo .texto { display: inline; vertical-align: middle; }
+        .versiculo:hover { background: var(--bg-hover); border-left-color: var(--texto-dourado); }
+        
+        .versiculo[data-destaque="amarelo"] { background: rgba(244, 208, 63, 0.18); border-left-color: #f4d03f; }
+        .versiculo[data-destaque="azul"] { background: rgba(93, 189, 226, 0.18); border-left-color: #5dade2; }
+        .versiculo[data-destaque="verde"] { background: rgba(88, 214, 141, 0.18); border-left-color: #58d68d; }
+        .versiculo[data-destaque="rosa"] { background: rgba(236, 112, 99, 0.18); border-left-color: #ec7063; }
+
+        .nav-capitulo { display: flex; gap: 10px; justify-content: center; align-items: center; flex-shrink: 0; }
+        .btn-nav {
+            flex: 1; max-width: 160px; background: var(--bg-select); border: 1px solid var(--borda); color: var(--texto-dourado);
+            padding: 11px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; gap: 6px;
+            transition: all 0.25s;
+        }
+        .btn-nav:disabled { opacity: 0.25; pointer-events: none; border-color: transparent; background: rgba(0,0,0,0.08); color: var(--texto-secundario); }
+        .btn-nav:active { transform: scale(0.96); }
+
+        .anotacoes-container { border-top: 1px solid var(--borda); padding-top: 10px; flex-shrink: 0; }
+        .btn-anotacoes { width: 100%; background: var(--bg-select); border: 1px solid var(--borda); color: var(--texto-dourado); font-weight: 600; font-size: 0.8rem; padding: 10px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .area-anotacoes { display: none; margin-top: 8px; }
+        .area-anotacoes.visivel { display: block; }
+        .area-anotacoes textarea { width: 100%; height: 90px; background: var(--bg-textarea); border: 1px solid var(--borda); border-radius: 12px; padding: 10px; color: var(--texto-primario); font-family: inherit; font-size: 0.85rem; resize: none; outline: none; -webkit-user-select: text; user-select: text; }
+
+        .painel-overlay {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px); z-index: 100; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .painel-overlay.visivel { opacity: 1; visibility: visible; }
+        .painel-lateral {
+            position: absolute; top: 0; right: 0; width: 82%; height: 100%; background: var(--bg-popover);
+            backdrop-filter: var(--glass-blur); border-left: 1px solid var(--borda); padding: 20px 16px;
+            display: flex; flex-direction: column; gap: 16px; transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: var(--sombra);
+        }
+        .painel-overlay.visivel .painel-lateral { transform: translateX(0); }
+        .painel-topo { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--borda); padding-bottom: 10px; }
+        .painel-topo h3 { font-family: 'Cinzel', serif; color: var(--texto-dourado); font-size: 1.1rem; }
+        .painel-conteudo { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+
+        .grid-biblioteca { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .item-biblioteca-livro { background: var(--bg-card); border: 1px solid var(--borda); padding: 10px; border-radius: 12px; text-align: left; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 6px; color: var(--texto-primario); }
+        .item-biblioteca-livro:active { background: var(--bg-hover); }
+
+        .config-grupo { display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid rgba(226,192,122,0.1); padding-bottom: 12px; }
+        .config-grupo label { font-size: 0.7rem; font-weight: 700; color: var(--dourado-claro); text-transform: uppercase; letter-spacing: 1px; }
+        .config-grupo select, .config-grupo input[type="range"] { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--borda); background: var(--bg-select); color: var(--texto-primario); font-weight: 500; outline: none; }
+        .linha-checkbox { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+
+        .personalizar-cores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 4px; }
+        .picker-cor { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 600; }
+        .picker-cor input[type="color"] { border: none; width: 24px; height: 24px; border-radius: 6px; cursor: pointer; background: transparent; }
+
+        .busca-container { display: flex; gap: 6px; }
+        .busca-container input { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--borda); background: var(--bg-select); color: var(--texto-primario); outline: none; font-size: 0.85rem; -webkit-user-select: text; user-select: text; }
+        .resultados-lista { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+        .resultado-item { background: var(--bg-card); border: 1px solid var(--borda); padding: 10px; border-radius: 12px; cursor: pointer; font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
+        .resultado-item span.ref { font-weight: 700; color: var(--texto-dourado); font-size: 0.75rem; }
+        .resultado-item p { font-family: 'Merriweather', serif; font-size: 0.85rem; line-height: 1.5; }
+        .resultado-item mark { background: var(--texto-destaque-busca); color: #000; padding: 0 2px; border-radius: 2px; }
+
+        .popover-acoes {
+            position: fixed; /* Mudado de absolute para fixed */
+            background: var(--bg-popover);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 8px;
+            display: none;
+            gap: 10px;
+            z-index: 500;
+            box-shadow: var(--sombra);
+            align-items: center;
+            animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popIn { from { transform: scale(0.8) translateY(5px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+        .cores-paleta { display: flex; gap: 6px; border-right: 1px solid var(--borda); padding-right: 8px; }
+        .cor-opcao { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0,0,0,0.15); transition: transform 0.15s; }
+        .cor-opcao:hover { transform: scale(1.15); }
+        .btn-popover-acao { background: transparent; border: none; color: var(--texto-dourado); font-size: 0.8rem; font-weight: 700; padding: 4px 8px; cursor: pointer; border-radius: 8px; }
+        .btn-popover-acao:hover { background: var(--bg-hover); }
+
+        .toast-info { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--bg-popover); border: 1px solid var(--borda); color: var(--texto-primario); padding: 10px 18px; border-radius: 30px; font-weight: 600; font-size: 0.8rem; z-index: 1000; opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: var(--sombra); text-align: center; }
+        .toast-info.visivel { opacity: 1; transform: translateX(-50%) translateY(0); }
+        
+        /* Indicador de carregamento na busca */
+        /* ===== MODAL GERADOR DE CARD ===== */
+        .modal-card-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
+            z-index: 600; display: none; align-items: center; justify-content: center;
+            padding: 12px;
+        }
+        .modal-card-overlay.visivel { display: flex; animation: fadeInModal 0.25s ease; }
+        @keyframes fadeInModal { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+        .modal-card-container {
+            background: var(--bg-popover); border: 1px solid var(--borda); border-radius: 24px;
+            padding: 16px; width: 100%; max-width: 400px; display: flex; flex-direction: column;
+            gap: 14px; box-shadow: var(--sombra); max-height: 92dvh; overflow-y: auto;
+        }
+        .modal-card-topo {
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--borda); padding-bottom: 10px;
+        }
+        .modal-card-topo h3 { font-family: 'Cinzel', serif; color: var(--texto-dourado); font-size: 1rem; }
+
+        .modal-card-preview {
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.2); border-radius: 16px; overflow: hidden;
+            border: 1px solid var(--borda); min-height: 200px;
+        }
+        #canvasVersiculo {
+            max-width: 100%; max-height: 340px; object-fit: contain;
+            border-radius: 10px; display: block;
+        }
+
+        .modal-card-opcoes { display: flex; flex-direction: column; gap: 10px; }
+        .card-opcao-grupo { display: flex; flex-direction: column; gap: 6px; }
+        .card-opcao-label { font-size: 0.65rem; font-weight: 700; color: var(--dourado-claro); text-transform: uppercase; letter-spacing: 1.5px; }
+        .card-layout-btns { display: flex; gap: 6px; }
+        .btn-layout, .btn-estilo {
+            flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--borda);
+            background: var(--bg-select); color: var(--texto-primario); font-size: 0.75rem;
+            font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center;
+        }
+        .btn-layout.ativo, .btn-estilo.ativo {
+            background: var(--texto-dourado); color: #1a1200; border-color: var(--texto-dourado);
+        }
+        .btn-layout:active, .btn-estilo:active { transform: scale(0.95); }
+
+        .btn-baixar-card {
+            width: 100%; padding: 14px; border-radius: 14px; border: none;
+            background: linear-gradient(135deg, var(--texto-dourado), var(--dourado-claro));
+            color: #1a1200; font-weight: 800; font-size: 1rem; cursor: pointer;
+            letter-spacing: 0.5px; box-shadow: 0 4px 20px rgba(226,192,122,0.35);
+            transition: all 0.25s; font-family: 'Inter', sans-serif;
+        }
+        .btn-baixar-card:active { transform: scale(0.97); opacity: 0.9; }
+        .spinner-pequeno { width: 20px; height: 20px; border: 2px solid var(--borda); border-top-color: var(--texto-dourado); border-radius: 50%; animation: girar 0.6s linear infinite; display: inline-block; margin-right: 6px; vertical-align: middle; }
+        @keyframes girar { to { transform: rotate(360deg); } }
+        .btn-carregando { opacity: 0.6; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<div class="splash-screen" id="splashScreen">
+    <span class="splash-icone">📖</span>
+    <h2>Bíblia Sagrada</h2>
+    <p class="splash-sub">Leitura & Estudo</p>
+</div>
+
+<div class="app-container">
+    <header class="app-header">
+        <div class="header-titulo">
+            <span class="logo-p">📜</span>
+            <h1>Bíblia</h1>
+        </div>
+        <div class="botoes-acoes-header">
+            <button class="btn-header-acao" id="btnMenu" title="Biblioteca">📚</button>
+            <button class="btn-header-acao" id="btnBusca" title="Pesquisa">🔍</button>
+            <button class="btn-header-acao" id="btnConfig" title="Definições">⚙️</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="card-versiculo-dia" id="cardVersiculoDia">
+            <div class="rotulo">Promessa do Dia</div>
+            <div class="texto-dia" id="textoVersiculoDia">"Lâmpada para os meus pés é tua palavra e luz, para o meu caminho."</div>
+            <div class="ref-dia" id="refVersiculoDia">Salmos 119:105</div>
+        </div>
+
+        <div class="controles-superior">
+            <div class="seletor-grupo">
+                <label for="selLivro">Livro</label>
+                <select id="selLivro"><option value="">Selecione...</option></select>
+            </div>
+            <div class="seletor-grupo">
+                <label for="selCapitulo">Capítulo</label>
+                <select id="selCapitulo" disabled><option value="">--</option></select>
+            </div>
+        </div>
+
+        <div class="texto-biblico" id="containerTexto">
+            <div class="estado-vazio">
+                <span>📜</span>
+                <p>Selecione um livro e capítulo<br>para iniciar a sua leitura.</p>
+            </div>
+        </div>
+
+        <div class="nav-capitulo">
+            <button class="btn-nav" id="btnCapituloAnterior" disabled>◀ Anterior</button>
+            <button class="btn-nav" id="btnCapituloProximo" disabled>Próximo ▶</button>
+        </div>
+
+        <div class="anotacoes-container">
+            <button class="btn-anotacoes" id="btnToggleAnotacoes">📝 Escrever Anotações</button>
+            <div class="area-anotacoes" id="areaAnotacoes">
+                <textarea id="textoAnotacoes" placeholder="Guarde as suas reflexões sobre este capítulo aqui..."></textarea>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="painel-overlay" id="overlayBiblioteca">
+    <div class="painel-lateral">
+        <div class="painel-topo">
+            <h3>Livros Disponíveis</h3>
+            <button class="btn-header-acao" onclick="fecharPaineis()">✕</button>
+        </div>
+        <div class="painel-conteudo">
+            <div class="grid-biblioteca" id="gridLivros"></div>
+        </div>
+    </div>
+</div>
+
+<div class="painel-overlay" id="overlayConfig">
+    <div class="painel-lateral">
+        <div class="painel-topo">
+            <h3>Definições Visuais</h3>
+            <button class="btn-header-acao" onclick="fecharPaineis()">✕</button>
+        </div>
+        <div class="painel-conteudo">
+            <div class="config-grupo">
+                <label for="selTema">Tema de Cor</label>
+                <select id="selTema">
+                    <option value="escuro">Noite Escura</option>
+                    <option value="claro">Alva Claridade</option>
+                    <option value="sepia">Pergaminho Antigo</option>
+                    <option value="personalizado">Customizado Personalizado</option>
+                </select>
+                <div class="personalizar-cores" id="secaoCoresPersonalizadas" style="display:none;">
+                    <div class="picker-cor"><input type="color" id="corFundo" value="#0f172a"> Fundo</div>
+                    <div class="picker-cor"><input type="color" id="corCard" value="#1e293b"> Painéis</div>
+                    <div class="picker-cor"><input type="color" id="corTexto" value="#f8fafc"> Letras</div>
+                    <div class="picker-cor"><input type="color" id="corDestaque" value="#fbbf24"> Detalhes</div>
+                </div>
+            </div>
+            <div class="config-grupo">
+                <label>Tamanho do Texto</label>
+                <input type="range" id="rangeTamanhoFonte" min="14" max="26" value="17">
+                <div id="indicadorTamanho" style="font-size:0.75rem; text-align:right; font-weight:700;">17px</div>
+            </div>
+            <div class="config-grupo">
+                <label for="selFonte">Estilo de Tipografia</label>
+                <select id="selFonte">
+                    <option value="'Inter', sans-serif">Inter (Moderna)</option>
+                    <option value="'Merriweather', serif" selected>Merriweather (Clássica)</option>
+                    <option value="'Lora', serif">Lora (Editorial)</option>
+                </select>
+            </div>
+            <div class="config-grupo">
+                <label for="selEspacamento">Espaçamento Entre Linhas</label>
+                <select id="selEspacamento">
+                    <option value="1.6">Padrão Compacto</option>
+                    <option value="1.9" selected>Confortável Médio</option>
+                    <option value="2.3">Amplo Expandido</option>
+                </select>
+            </div>
+            <div class="config-grupo">
+                <div class="linha-checkbox">
+                    <input type="checkbox" id="chkOcultarNumero">
+                    <label for="chkOcultarNumero" style="text-transform:none; cursor:pointer;">Ocultar numeração dos versículos</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="painel-overlay" id="overlayBusca">
+    <div class="painel-lateral">
+        <div class="painel-topo">
+            <h3>Pesquisar na Bíblia</h3>
+            <button class="btn-header-acao" onclick="fecharPaineis()">✕</button>
+        </div>
+        <div class="painel-conteudo">
+            <div class="busca-container">
+                <input type="text" id="txtBusca" placeholder="Ex: lâmpada, fé, amor...">
+                <button class="btn-header-acao" id="btnExecutarBusca">🔍</button>
+            </div>
+            <div class="resultados-lista" id="resultadosBusca"></div>
+        </div>
+    </div>
+</div>
+
+<div class="popover-acoes" id="popoverAcoes">
+    <div class="cores-paleta">
+        <div class="cor-opcao" data-cor="amarelo" style="background:#f4d03f;"></div>
+        <div class="cor-opcao" data-cor="azul" style="background:#5dade2;"></div>
+        <div class="cor-opcao" data-cor="verde" style="background:#58d68d;"></div>
+        <div class="cor-opcao" data-cor="rosa" style="background:#ec7063;"></div>
+    </div>
+    <button class="btn-popover-acao" id="btnLimparCor">Limpar</button>
+    <button class="btn-popover-acao" id="btnCopiarVerso">Copiar</button>
+    <button class="btn-popover-acao" id="btnCriarCard">🖼️ Card</button>
+</div>
+
+<div class="toast-info" id="toastInfo"></div>
+
+<!-- Modal Gerador de Card -->
+<div class="modal-card-overlay" id="modalCardOverlay">
+    <div class="modal-card-container">
+        <div class="modal-card-topo">
+            <h3>🖼️ Card do Versículo</h3>
+            <button class="btn-header-acao" id="btnFecharModalCard">✕</button>
+        </div>
+        <div class="modal-card-preview">
+            <canvas id="canvasVersiculo"></canvas>
+        </div>
+        <div class="modal-card-opcoes">
+            <div class="card-opcao-grupo">
+                <span class="card-opcao-label">Layout</span>
+                <div class="card-layout-btns">
+                    <button class="btn-layout ativo" data-layout="quadrado">⬛ Quadrado</button>
+                    <button class="btn-layout" data-layout="story">📱 Story</button>
+                </div>
+            </div>
+            <div class="card-opcao-grupo">
+                <span class="card-opcao-label">Estilo visual</span>
+                <div class="card-layout-btns">
+                    <button class="btn-estilo ativo" data-estilo="gradiente">🌌 Gradiente</button>
+                    <button class="btn-estilo" data-estilo="minimalista">✨ Minimalista</button>
+                    <button class="btn-estilo" data-estilo="classico">📜 Clássico</button>
+                </div>
+            </div>
+        </div>
+        <button class="btn-baixar-card" id="btnBaixarCard">⬇️ Baixar Imagem</button>
+    </div>
+</div>
+
+<script>
+    const $ = (id) => document.getElementById(id);
+
+    // Lista de versículos para o dia (promessas bíblicas variadas)
+    const versiculosDia = [
+        { texto: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", ref: "João 3:16" },
+        { texto: "Tudo posso naquele que me fortalece.", ref: "Filipenses 4:13" },
+        { texto: "O Senhor é o meu pastor; nada me faltará.", ref: "Salmos 23:1" },
+        { texto: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.", ref: "Mateus 11:28" },
+        { texto: "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a minha destra fiel.", ref: "Isaías 41:10" },
+        { texto: "Lâmpada para os meus pés é tua palavra e luz, para o meu caminho.", ref: "Salmos 119:105" },
+        { texto: "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.", ref: "Romanos 8:28" },
+        { texto: "O meu Deus, segundo as suas riquezas, suprirá todas as vossas necessidades em glória, por Cristo Jesus.", ref: "Filipenses 4:19" },
+        { texto: "Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei em sua casa e cearei com ele, e ele comigo.", ref: "Apocalipse 3:20" }
+    ];
+
+    let destaques = {};
+    let versiculoSelecionado = { numero: null, texto: "" };
+    let buscaEmAndamento = false;
+
+    const selLivro = $('selLivro');
+    const selCapitulo = $('selCapitulo');
+    const containerTexto = $('containerTexto');
+    const popoverAcoes = $('popoverAcoes');
+    const areaAnotacoes = $('areaAnotacoes');
+    const textoAnotacoes = $('textoAnotacoes');
+
+    // Livros: nomes e arquivos (mantido original, mas os fetches usarão encodeURIComponent)
+    const livrosDisponiveis = [
+        { nome: "Gênesis", arquivo: "genesis.json", emoji: "🌱", capitulos: 50 },
+        { nome: "Êxodo", arquivo: "exodo.json", emoji: "🌊", capitulos: 40 },
+        { nome: "Levítico", arquivo: "levitico.json", emoji: "🔥", capitulos: 27 },
+        { nome: "Números", arquivo: "numeros.json", emoji: "⛺", capitulos: 36 },
+        { nome: "Deuteronômio", arquivo: "deuteronomio.json", emoji: "📜", capitulos: 34 },
+        { nome: "Josué", arquivo: "josue.json", emoji: "⚔️", capitulos: 24 },
+        { nome: "Juízes", arquivo: "juizes.json", emoji: "⚖️", capitulos: 21 },
+        { nome: "Rute", arquivo: "rute.json", emoji: "🌾", capitulos: 4 },
+        { nome: "1 Samuel", arquivo: "1 samuel.json", emoji: "👑", capitulos: 31 },
+        { nome: "2 Samuel", arquivo: "2 samuel.json", emoji: "🏰", capitulos: 24 },
+        { nome: "1 Reis", arquivo: "1 reis.json", emoji: "🕌", capitulos: 22 },
+        { nome: "2 Reis", arquivo: "2 reis.json", emoji: "🏹", capitulos: 25 },
+        { nome: "1 Crônicas", arquivo: "1 cronicas.json", emoji: "✍️", capitulos: 29 },
+        { nome: "2 Crônicas", arquivo: "2 cronicas.json", emoji: "🏛️", capitulos: 36 },
+        { nome: "Esdras", arquivo: "esdras.json", emoji: "🧎", capitulos: 10 },
+        { nome: "Neemias", arquivo: "neemias.json", emoji: "🧱", capitulos: 13 },
+        { nome: "Ester", arquivo: "ester.json", emoji: "👸", capitulos: 10 },
+        { nome: "Jó", arquivo: "jo.json", emoji: "🌪️", capitulos: 42 },
+        { nome: "Salmos", arquivo: "salmos.json", emoji: "🎵", capitulos: 150 },
+        { nome: "Provérbios", arquivo: "proverbios.json", emoji: "💡", capitulos: 31 },
+        { nome: "Eclesiastes", arquivo: "eclesiastes.json", emoji: "⏳", capitulos: 12 },
+        { nome: "Cânticos", arquivo: "canticos.json", emoji: "🌹", capitulos: 8 },
+        { nome: "Isaías", arquivo: "isaias.json", emoji: "🦅", capitulos: 66 },
+        { nome: "Jeremias", arquivo: "jeremias.json", emoji: "😭", capitulos: 52 },
+        { nome: "Lamentações de Jeremias", arquivo: "lamentacoes de jeremias.json", emoji: "🖤", capitulos: 5 },
+        { nome: "Ezequiel", arquivo: "ezequiel.json", emoji: "👁️", capitulos: 48 },
+        { nome: "Daniel", arquivo: "daniel.json", emoji: "🦁", capitulos: 12 },
+        { nome: "Oséias", arquivo: "oseias.json", emoji: "💔", capitulos: 14 },
+        { nome: "Joel", arquivo: "joel.json", emoji: "🦗", capitulos: 3 },
+        { nome: "Amós", arquivo: "amos.json", emoji: "🪕", capitulos: 9 },
+        { nome: "Obadias", arquivo: "obadias.json", emoji: "🦅", capitulos: 1 },
+        { nome: "Jonas", arquivo: "jonas.json", emoji: "🐋", capitulos: 4 },
+        { nome: "Miqueias", arquivo: "miqueias.json", emoji: "🏙️", capitulos: 7 },
+        { nome: "Naum", arquivo: "naum.json", emoji: "🌊", capitulos: 3 },
+        { nome: "Habacuque", arquivo: "habacuque.json", emoji: "🎺", capitulos: 3 },
+        { nome: "Sofonias", arquivo: "sofonias.json", emoji: "🔥", capitulos: 3 },
+        { nome: "Ageu", arquivo: "ageu.json", emoji: "🏗️", capitulos: 2 },
+        { nome: "Zacarias", arquivo: "zacarias.json", emoji: "🐴", capitulos: 14 },
+        { nome: "Malaquias", arquivo: "malaquias.json", emoji: "🌞", capitulos: 4 },
+        { nome: "Mateus", arquivo: "mateus.json", emoji: "🪙", capitulos: 28 },
+        { nome: "Marcos", arquivo: "marcos.json", emoji: "👣", capitulos: 16 },
+        { nome: "Lucas", arquivo: "lucas.json", emoji: "⚕️", capitulos: 24 },
+        { nome: "João", arquivo: "joao.json", emoji: "🍇", capitulos: 21 },
+        { nome: "Atos", arquivo: "atos.json", emoji: "⚡", capitulos: 28 },
+        { nome: "Romanos", arquivo: "romanos.json", emoji: "🌍", capitulos: 16 },
+        { nome: "1 Coríntios", arquivo: "1 corintios.json", emoji: "✉️", capitulos: 16 },
+        { nome: "2 Coríntios", arquivo: "2 corintios.json", emoji: "✉️", capitulos: 13 },
+        { nome: "Gálatas", arquivo: "galatas.json", emoji: "🕊️", capitulos: 6 },
+        { nome: "Efésios", arquivo: "efesios.json", emoji: "🛡️", capitulos: 6 },
+        { nome: "Filipenses", arquivo: "filipenses.json", emoji: "💖", capitulos: 4 },
+        { nome: "Colossenses", arquivo: "colossenses.json", emoji: "🤝", capitulos: 4 },
+        { nome: "1 Tessalonicenses", arquivo: "1 tessalonicenses.json", emoji: "⛪", capitulos: 5 },
+        { nome: "2 Tessalonicenses", arquivo: "2 tessalonicenses.json", emoji: "☁️", capitulos: 3 },
+        { nome: "1 Timóteo", arquivo: "1 timoteo.json", emoji: "🌱", capitulos: 6 },
+        { nome: "2 Timóteo", arquivo: "2 timoteo.json", emoji: "⚓", capitulos: 4 },
+        { nome: "Tito", arquivo: "tito.json", emoji: "📋", capitulos: 3 },
+        { nome: "Filemon", arquivo: "filemon.json", emoji: "🔓", capitulos: 1 },
+        { nome: "Hebreus", arquivo: "hebreus.json", emoji: "⚓", capitulos: 13 },
+        { nome: "Tiago", arquivo: "tiago.json", emoji: "🛠️", capitulos: 5 },
+        { nome: "1 Pedro", arquivo: "1 pedro.json", emoji: "💎", capitulos: 5 },
+        { nome: "2 Pedro", arquivo: "2 pedro.json", emoji: "🌅", capitulos: 3 },
+        { nome: "1 João", arquivo: "1 joao.json", emoji: "❤️", capitulos: 5 },
+        { nome: "2 João", arquivo: "2 joao.json", emoji: "💌", capitulos: 1 },
+        { nome: "3 João", arquivo: "3 joao.json", emoji: "🤝", capitulos: 1 },
+        { nome: "Judas", arquivo: "judas.json", emoji: "⚠️", capitulos: 1 },
+        { nome: "Apocalipse", arquivo: "apocalipse.json", emoji: "👑", capitulos: 22 }
+    ];
+
+    // Função para selecionar versículo do dia aleatório (ou baseado na data)
+    function atualizarVersiculoDia() {
+        // Usa a data para ser consistente durante o dia, mas ainda muda diariamente
+        const hoje = new Date().toISOString().slice(0,10);
+        let indice = 0;
+        // Se houver localStorage para o dia, usa o mesmo índice, senão calcula baseado na data
+        const ultimoDia = localStorage.getItem('versiculo_dia_data');
+        if (ultimoDia === hoje && localStorage.getItem('versiculo_dia_idx')) {
+            indice = parseInt(localStorage.getItem('versiculo_dia_idx'));
+        } else {
+            indice = Math.floor(Math.random() * versiculosDia.length);
+            localStorage.setItem('versiculo_dia_data', hoje);
+            localStorage.setItem('versiculo_dia_idx', indice);
+        }
+        const escolhido = versiculosDia[indice % versiculosDia.length];
+        document.getElementById('textoVersiculoDia').innerText = `“${escolhido.texto}”`;
+        document.getElementById('refVersiculoDia').innerText = escolhido.ref;
+    }
+
+    // Carrega versículo do dia
+    atualizarVersiculoDia();
+
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => $('splashScreen').classList.add('oculto'), 800);
+        popularSelectLivros();
+        construirBibliotecaLateral();
+        carregarConfiguracoesEtemas();
+        atualizarBotoesNavegacao();
+        
+        try {
+            const itensSalvos = localStorage.getItem('biblia_destaques');
+            if (itensSalvos) destaques = JSON.parse(itensSalvos);
+        } catch(e) { console.error(e); }
+    });
+
+    function popularSelectLivros() {
+        livrosDisponiveis.forEach((livro, index) => {
+            const opt = document.createElement('option');
+            opt.value = index;
+            opt.textContent = `${livro.emoji} ${livro.nome}`;
+            selLivro.appendChild(opt);
+        });
+    }
+
+    function construirBibliotecaLateral() {
+        const grid = $('gridLivros');
+        livrosDisponiveis.forEach((livro, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'item-biblioteca-livro';
+            btn.innerHTML = `<span>${livro.emoji}</span> ${livro.nome}`;
+            btn.addEventListener('click', () => {
+                selLivro.value = index;
+                selLivro.dispatchEvent(new Event('change'));
+                fecharPaineis();
+            });
+            grid.appendChild(btn);
+        });
+    }
+
+    selLivro.addEventListener('change', (e) => {
+        const index = e.target.value;
+        if (!index) {
+            selCapitulo.disabled = true;
+            selCapitulo.innerHTML = '<option value="">--</option>';
+            limparContainerTexto();
+            atualizarBotoesNavegacao();
+            return;
+        }
+        selCapitulo.disabled = false;
+        preencherCapitulosOpcoes(livrosDisponiveis[index].capitulos);
+        atualizarBotoesNavegacao();
+    });
+
+    function preencherCapitulosOpcoes(total) {
+        selCapitulo.innerHTML = '<option value="">Escolha...</option>';
+        for(let i = 1; i <= total; i++) {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = `Capítulo ${i}`;
+            selCapitulo.appendChild(opt);
+        }
+        limparContainerTexto();
+    }
+
+    function limparContainerTexto() {
+        containerTexto.innerHTML = `
+            <div class="estado-vazio">
+                <span>📜</span>
+                <p>Selecione um livro e capítulo<br>para iniciar a sua leitura.</p>
+            </div>`;
+        areaAnotacoes.classList.remove('visivel');
+    }
+
+    selCapitulo.addEventListener('change', () => {
+        exibirCapitulo();
+    });
+
+    // Função de sanitização melhorada (sem escape)
+    function sanitizarTexto(txt) {
+        if (!txt || typeof txt !== 'string') return '';
+        let limpo = txt.trim();
+        // Correção de caracteres comuns de encoding quebrado (sem usar escape)
+        const mapaErros = {
+            'Ã¡': 'á', 'Ã©': 'é', 'Ã­': 'í', 'Ã³': 'ó', 'Ãº': 'ú',
+            'Ã¢': 'â', 'Ãª': 'ê', 'Ã´': 'ô', 'Ã£': 'ã', 'Ãµ': 'õ',
+            'Ã§': 'ç', 'Ã ': 'À', 'Ã‰': 'É', 'Ã“': 'Ó', 'Ã‡': 'Ç',
+            'Ã¼': 'ü', 'Ã¤': 'ä'
+        };
+        Object.keys(mapaErros).forEach(chave => {
+            limpo = limpo.split(chave).join(mapaErros[chave]);
+        });
+        // Remove excesso de espaços
+        limpo = limpo.replace(/\s+/g, ' ');
+        // Ajusta pontuação colada
+        limpo = limpo.replace(/\s+([.,!?;:])/, '$1');
+        return limpo;
+    }
+
+    async function exibirCapitulo(capForcado) {
+        fecharPopover();
+        const livroIdx = selLivro.value;
+        const capNum = capForcado || selCapitulo.value;
+
+        if (!livroIdx || !capNum) {
+            limparContainerTexto();
+            atualizarBotoesNavegacao();
+            return;
+        }
+
+        const livroInfo = livrosDisponiveis[livroIdx];
+        const capituloAlvo = parseInt(capNum);
+
+        containerTexto.innerHTML = '<div class="estado-vazio"><span>📖</span><p>Carregando versículos...</p></div>';
+
+        if (window.location.protocol === 'file:') {
+            containerTexto.innerHTML = `
+                <div class="estado-vazio" style="color:#ec7063; padding: 10px; text-align:left; display:block;">
+                    <span style="display:block; text-align:center; font-size:2.2rem; margin-bottom:10px;">⚠️ Bloqueio do Navegador</span>
+                    <p style="font-weight:700; margin-bottom:8px; text-align:center;">Abriu o ficheiro clicando 2 vezes direto nele!</p>
+                    <p style="font-size:0.8rem; line-height:1.5; margin-bottom:12px; color:var(--texto-primario);">
+                        Navegadores bloqueiam chamadas AJAX JSON locais usando o protocolo <code>file://</code>.
+                    </p>
+                    <p style="font-weight:700; font-size:0.8rem; margin-bottom:4px; color:var(--texto-dourado);">Como rodar:</p>
+                    <ul style="font-size:0.75rem; line-height:1.5; padding-left:18px; color:var(--texto-primario);">
+                        <li>No <b>VS Code</b>, instale a extensão <b>Live Server</b>, clique com o botão direito no arquivo e escolha <b>"Open with Live Server"</b>.</li>
+                    </ul>
+                </div>`;
+            atualizarBotoesNavegacao();
+            return;
+        }
+
+        try {
+            const arquivoCodificado = encodeURIComponent(livroInfo.arquivo);
+            const response = await fetch(`livros/${arquivoCodificado}`);
+            if (!response.ok) throw new Error(`Não localizado: livros/${livroInfo.arquivo}`);
+
+            const dados = await response.json();
+            containerTexto.innerHTML = ''; 
+
+            let versiculos = [];
+
+            if (Array.isArray(dados)) {
+                let primeiro = dados[0];
+                if (primeiro && typeof primeiro === 'object' && !Array.isArray(primeiro)) {
+                    let campoCap = primeiro.chapter || primeiro.capitulo || primeiro.number || primeiro.numero;
+                    if (campoCap !== undefined) {
+                        let capMatch = dados.find(c => (c.chapter || c.capitulo || c.number || c.numero) == capituloAlvo);
+                        if (capMatch) versiculos = capMatch.verses || capMatch.versiculos || capMatch.text || capMatch.texto || capMatch;
+                    } else {
+                        let capDados = dados[capituloAlvo - 1];
+                        if (capDados) versiculos = capDados.verses || capDados.versiculos || capDados;
+                    }
+                } else {
+                    let capDados = dados[capituloAlvo - 1];
+                    if (capDados) versiculos = capDados;
+                }
+            } else if (dados && typeof dados === 'object') {
+                let c = dados.chapters || dados.capitulos;
+                let v = dados.verses || dados.versiculos;
+                
+                if (c && Array.isArray(c)) {
+                    if (Array.isArray(c[0])) {
+                        versiculos = c[capituloAlvo - 1];
+                    } else {
+                        let capMatch = c.find(item => item.numero == capituloAlvo || item.chapter == capituloAlvo || item.number == capituloAlvo);
+                        if (capMatch) versiculos = capMatch.versiculos || capMatch.verses || capMatch.text || capMatch.texto || capMatch;
+                    }
+                } else if (dados[capituloAlvo]) {
+                    versiculos = dados[capituloAlvo];
+                } else if (v && Array.isArray(v)) {
+                    versiculos = v.filter(item => (item.chapter || item.capitulo) == capituloAlvo);
+                } else {
+                    let chaves = Object.keys(dados);
+                    let chaveCap = chaves.find(k => k == capituloAlvo);
+                    if (chaveCap) versiculos = dados[chaveCap];
+                }
+            }
+
+            if (!versiculos || (Array.isArray(versiculos) && versiculos.length === 0) || (typeof versiculos === 'object' && Object.keys(versiculos).length === 0)) {
+                containerTexto.innerHTML = '<div class="estado-vazio"><span>⚠️</span><p>Capítulo não localizado na estrutura de dados.</p></div>';
+                atualizarBotoesNavegacao();
+                return;
+            }
+
+            if (!Array.isArray(versiculos) && typeof versiculos === 'object') {
+                Object.keys(versiculos).forEach(num => {
+                    let el = versiculos[num];
+                    let textoStr = (el && typeof el === 'object') ? (el.texto || el.text || el.value || JSON.stringify(el)) : el;
+                    criarElementoVerso(num, sanitizarTexto(textoStr));
+                });
+            } else if (Array.isArray(versiculos)) {
+                versiculos.forEach((v, index) => {
+                    let num = index + 1;
+                    let textoStr = v;
+                    if (v && typeof v === 'object') {
+                        num = v.numero || v.verse || v.num || num;
+                        textoStr = v.texto || v.text || v.value || JSON.stringify(v);
+                    }
+                    criarElementoVerso(num, sanitizarTexto(textoStr));
+                });
+            }
+
+            carregarAnotacoesDoCapitulo();
+
+        } catch (erro) {
+            console.error(erro);
+            containerTexto.innerHTML = `
+                <div class="estado-vazio" style="color:#ec7063;">
+                    <span>⚠️</span>
+                    <p><b>Erro ao abrir ficheiro: livros/${livroInfo.arquivo}</b></p>
+                    <small style="opacity:0.8; font-size:0.75rem; display:block; margin-top:6px;">Verifique se a pasta descompactada chama-se exatamente "livros" (tudo minúsculo) e se o arquivo JSON existe.</small>
+                </div>`;
+        }
+
+        atualizarBotoesNavegacao();
+    }
+
+    function criarElementoVerso(numero, texto) {
+        const div = document.createElement('div');
+        div.className = 'versiculo';
+        
+        const chaveDestaque = `${selLivro.value}-${selCapitulo.value}-${numero}`;
+        if (destaques[chaveDestaque]) {
+            div.setAttribute('data-destaque', destaques[chaveDestaque]);
+        }
+
+        const spanNum = document.createElement('span');
+        spanNum.className = 'num';
+        spanNum.textContent = numero;
+        
+        const spanTexto = document.createElement('span');
+        spanTexto.className = 'texto';
+        spanTexto.textContent = texto;
+
+        // Aplicar configurações visuais atuais
+        spanTexto.style.fontFamily = $('selFonte').value;
+        spanTexto.style.fontSize = $('rangeTamanhoFonte').value + 'px';
+        div.style.lineHeight = $('selEspacamento').value;
+        if ($('chkOcultarNumero').checked) spanNum.style.display = 'none';
+
+        div.appendChild(spanNum);
+        div.appendChild(spanTexto);
+        containerTexto.appendChild(div);
+
+        spanNum.addEventListener('click', (e) => {
+            e.stopPropagation();
+            versiculoSelecionado = { numero: numero, texto: texto, elemento: div };
+            abrirPopover(e.clientX, e.clientY);
+        });
+    }
+
+    function atualizarBotoesNavegacao() {
+        const livroSelecionado = selLivro.value;
+        const capituloAtual = parseInt(selCapitulo.value);
+        const totalCapitulos = selCapitulo.options.length - 1;
+
+        if (!livroSelecionado || !capituloAtual || isNaN(capituloAtual)) {
+            $('btnCapituloAnterior').disabled = true;
+            $('btnCapituloProximo').disabled = true;
+            return;
+        }
+
+        $('btnCapituloAnterior').disabled = (capituloAtual <= 1);
+        $('btnCapituloProximo').disabled = (capituloAtual >= totalCapitulos);
+    }
+
+    $('btnCapituloAnterior').addEventListener('click', () => {
+        const atual = parseInt(selCapitulo.value);
+        if (atual > 1) { selCapitulo.value = atual - 1; exibirCapitulo(); }
+    });
+
+    $('btnCapituloProximo').addEventListener('click', () => {
+        const atual = parseInt(selCapitulo.value);
+        const totalCapitulos = selCapitulo.options.length - 1;
+        if (atual < totalCapitulos) { selCapitulo.value = atual + 1; exibirCapitulo(); }
+    });
+
+    function abrirPopover(x, y) {
+        popoverAcoes.style.display = 'flex';
+        // Posicionamento com fixed: usar coordenadas da viewport diretamente
+        let left = x + 10;
+        let top = y - 40;
+        // Ajustes para não sair da tela
+        const larguraPop = popoverAcoes.offsetWidth;
+        const alturaPop = popoverAcoes.offsetHeight;
+        if (left + larguraPop > window.innerWidth) left = window.innerWidth - larguraPop - 5;
+        if (top + alturaPop > window.innerHeight) top = window.innerHeight - alturaPop - 5;
+        if (top < 0) top = 5;
+        popoverAcoes.style.left = `${left}px`;
+        popoverAcoes.style.top = `${top}px`;
+    }
+
+    function fecharPopover() { popoverAcoes.style.display = 'none'; }
+
+    document.querySelectorAll('.cor-opcao').forEach(botao => {
+        botao.addEventListener('click', () => {
+            if (!versiculoSelecionado.numero) return;
+            const cor = botao.dataset.cor;
+            const chave = `${selLivro.value}-${selCapitulo.value}-${versiculoSelecionado.numero}`;
+            destaques[chave] = cor;
+            versiculoSelecionado.elemento.setAttribute('data-destaque', cor);
+            localStorage.setItem('biblia_destaques', JSON.stringify(destaques));
+            fecharPopover();
+        });
+    });
+
+    $('btnLimparCor').addEventListener('click', () => {
+        if (!versiculoSelecionado.numero) return;
+        const chave = `${selLivro.value}-${selCapitulo.value}-${versiculoSelecionado.numero}`;
+        delete destaques[chave];
+        versiculoSelecionado.elemento.removeAttribute('data-destaque');
+        localStorage.setItem('biblia_destaques', JSON.stringify(destaques));
+        fecharPopover();
+    });
+
+    $('btnCopiarVerso').addEventListener('click', () => {
+        if (!versiculoSelecionado.numero) return;
+        const livroNome = livrosDisponiveis[selLivro.value].nome;
+        const ref = `${livroNome} ${selCapitulo.value}:${versiculoSelecionado.numero}`;
+        const textoCompleto = `"${versiculoSelecionado.texto}" (${ref})`;
+        navigator.clipboard.writeText(textoCompleto).then(() => mostrarToast("Copiado com sucesso!"));
+        fecharPopover();
+    });
+
+    // ===== GERADOR DE CARD COM CANVAS =====
+    let cardLayoutAtual = 'quadrado';
+    let cardEstiloAtual = 'gradiente';
+
+    function obterPaletaTema() {
+        const tema = document.documentElement.getAttribute('data-tema') || 'escuro';
+        const paletas = {
+            escuro: {
+                bg1: '#020810', bg2: '#071426', bg3: '#0a1f3d',
+                accent1: '#e2c07a', accent2: '#f0d89c', accent3: '#c9a040',
+                texto: '#f0ece0', textoSub: '#d4c99a', textoRef: '#e2c07a',
+                nomeComercial: 'Noite Escura'
+            },
+            claro: {
+                bg1: '#fffdf7', bg2: '#f5f0e8', bg3: '#ede5d3',
+                accent1: '#b8952e', accent2: '#d4aa40', accent3: '#8a6e20',
+                texto: '#2a2218', textoSub: '#4a3e2a', textoRef: '#8a6e20',
+                nomeComercial: 'Alva Claridade'
+            },
+            sepia: {
+                bg1: '#f4ead4', bg2: '#e8dcc4', bg3: '#d8caa8',
+                accent1: '#8b7342', accent2: '#a58b52', accent3: '#6a5530',
+                texto: '#3a3020', textoSub: '#5a4e30', textoRef: '#7a6238',
+                nomeComercial: 'Pergaminho'
+            },
+            personalizado: {
+                bg1: $('corFundo') ? $('corFundo').value : '#0f172a',
+                bg2: $('corCard') ? $('corCard').value : '#1e293b',
+                bg3: $('corCard') ? $('corCard').value : '#1e293b',
+                accent1: $('corDestaque') ? $('corDestaque').value : '#fbbf24',
+                accent2: $('corDestaque') ? $('corDestaque').value : '#fbbf24',
+                accent3: $('corDestaque') ? $('corDestaque').value : '#d97706',
+                texto: $('corTexto') ? $('corTexto').value : '#f8fafc',
+                textoSub: $('corTexto') ? $('corTexto').value : '#cbd5e1',
+                textoRef: $('corDestaque') ? $('corDestaque').value : '#fbbf24',
+                nomeComercial: 'Personalizado'
+            }
+        };
+        return paletas[tema] || paletas.escuro;
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(' ');
+        let line = '';
+        const lines = [];
+        for (let n = 0; n < words.length; n++) {
+            const testLine = line + words[n] + ' ';
+            if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                lines.push(line.trim());
+                line = words[n] + ' ';
+            } else {
+                line = testLine;
+            }
+        }
+        lines.push(line.trim());
+        const totalHeight = lines.length * lineHeight;
+        let startY = y - totalHeight / 2;
+        lines.forEach(l => {
+            ctx.fillText(l, x, startY);
+            startY += lineHeight;
+        });
+        return lines.length;
+    }
+
+    function gerarCardCanvas() {
+        const canvas = $('canvasVersiculo');
+        const p = obterPaletaTema();
+        const isStory = cardLayoutAtual === 'story';
+        const W = 1080, H = isStory ? 1920 : 1080;
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const livroNome = livrosDisponiveis[selLivro.value]?.nome || '';
+        const refTexto = `${livroNome} ${selCapitulo.value}:${versiculoSelecionado.numero}`;
+        const versoTexto = versiculoSelecionado.texto;
+        const estilo = cardEstiloAtual;
+
+        // ---- FUNDO ----
+        if (estilo === 'gradiente') {
+            const grad = ctx.createLinearGradient(0, 0, W * 0.6, H);
+            grad.addColorStop(0, p.bg1);
+            grad.addColorStop(0.5, p.bg2);
+            grad.addColorStop(1, p.bg3);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Brilho radial central
+            const radial = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, W * 0.7);
+            radial.addColorStop(0, p.accent1 + '22');
+            radial.addColorStop(1, 'transparent');
+            ctx.fillStyle = radial;
+            ctx.fillRect(0, 0, W, H);
+
+            // Partículas / pontos decorativos
+            ctx.save();
+            for (let i = 0; i < 28; i++) {
+                const px = Math.random() * W;
+                const py = Math.random() * H;
+                const r = Math.random() * 2.5 + 0.5;
+                ctx.beginPath();
+                ctx.arc(px, py, r, 0, Math.PI * 2);
+                ctx.fillStyle = p.accent1 + '55';
+                ctx.fill();
+            }
+            ctx.restore();
+
+        } else if (estilo === 'minimalista') {
+            ctx.fillStyle = p.bg1;
+            ctx.fillRect(0, 0, W, H);
+            // Borda interna sutil
+            const margem = 30;
+            ctx.strokeStyle = p.accent1 + '33';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(margem, margem, W - margem * 2, H - margem * 2);
+            ctx.strokeStyle = p.accent1 + '18';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(margem + 14, margem + 14, W - (margem + 14) * 2, H - (margem + 14) * 2);
+
+        } else { // classico
+            const grad = ctx.createLinearGradient(0, 0, 0, H);
+            grad.addColorStop(0, p.bg2);
+            grad.addColorStop(1, p.bg3);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+            // Textura papel (linhas horizontais sutis)
+            ctx.save();
+            ctx.strokeStyle = p.accent1 + '10';
+            ctx.lineWidth = 1;
+            for (let yy = 0; yy < H; yy += 28) {
+                ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // ---- CENTRO Y base ----
+        const centroY = H / 2;
+        const centroX = W / 2;
+        const margLateral = W * 0.1;
+        const maxW = W - margLateral * 2;
+
+        // ---- ORNAMENTO SUPERIOR (Cruz estilizada) ----
+        const ornY = isStory ? H * 0.18 : H * 0.18;
+        ctx.save();
+        ctx.strokeStyle = p.accent1;
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        // Cruz simples
+        ctx.beginPath();
+        ctx.moveTo(centroX, ornY - 55); ctx.lineTo(centroX, ornY + 55);
+        ctx.moveTo(centroX - 38, ornY - 10); ctx.lineTo(centroX + 38, ornY - 10);
+        ctx.stroke();
+        // Círculo ao redor da interseção
+        ctx.beginPath();
+        ctx.arc(centroX, ornY - 10, 20, 0, Math.PI * 2);
+        ctx.strokeStyle = p.accent1 + 'aa';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        // ---- LINHA DECORATIVA SUPERIOR ----
+        const linhaY1 = ornY + 80;
+        desenharLinhaOrnamental(ctx, centroX, linhaY1, maxW * 0.7, p.accent1);
+
+        // ---- TEXTO DO VERSÍCULO ----
+        const textoY = isStory ? H * 0.44 : centroY;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Tamanho da fonte dinâmico baseado no comprimento do texto
+        let tamanhoFonte = 58;
+        if (versoTexto.length > 200) tamanhoFonte = 42;
+        else if (versoTexto.length > 140) tamanhoFonte = 48;
+        else if (versoTexto.length > 90) tamanhoFonte = 54;
+
+        // Aspas decorativas
+        ctx.font = `italic ${tamanhoFonte * 3}px 'Merriweather', serif`;
+        ctx.fillStyle = p.accent1 + '25';
+        ctx.fillText('\u201C', centroX - maxW * 0.45, textoY - tamanhoFonte * 1.8);
+
+        // Texto principal
+        ctx.font = `italic ${tamanhoFonte}px 'Merriweather', serif`;
+
+        // Sombra no texto
+        ctx.shadowColor = 'rgba(0,0,0,0.5)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 3;
+
+        ctx.fillStyle = p.texto;
+        const linhaAltura = tamanhoFonte * 1.55;
+        wrapText(ctx, `\u201C${versoTexto}\u201D`, centroX, textoY, maxW, linhaAltura);
+        ctx.restore();
+
+        // ---- LINHA DECORATIVA INFERIOR ----
+        const linhaY2 = isStory ? H * 0.7 : H * 0.68;
+        desenharLinhaOrnamental(ctx, centroX, linhaY2, maxW * 0.5, p.accent1);
+
+        // ---- REFERÊNCIA ----
+        const refY = linhaY2 + 60;
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `700 46px 'Cinzel', serif`;
+        ctx.fillStyle = p.textoRef;
+        ctx.shadowColor = 'rgba(0,0,0,0.4)';
+        ctx.shadowBlur = 12;
+        ctx.fillText(refTexto, centroX, refY);
+        ctx.restore();
+
+        // ---- RODAPÉ / MARCA ----
+        const rodapeY = H - (isStory ? 90 : 70);
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `500 28px 'Inter', sans-serif`;
+        ctx.fillStyle = p.accent1 + '80';
+        ctx.fillText('📖  Bíblia Sagrada Pro', centroX, rodapeY);
+        ctx.restore();
+    }
+
+    function desenharLinhaOrnamental(ctx, cx, y, largura, cor) {
+        ctx.save();
+        ctx.strokeStyle = cor;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        const meia = largura / 2;
+        // Linha principal
+        ctx.globalAlpha = 0.6;
+        ctx.beginPath(); ctx.moveTo(cx - meia, y); ctx.lineTo(cx + meia, y); ctx.stroke();
+        // Losango central
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = cor;
+        ctx.save();
+        ctx.translate(cx, y);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-6, -6, 12, 12);
+        ctx.restore();
+        // Pontos laterais
+        [meia * 0.35, meia * 0.65].forEach(dist => {
+            [cx - dist, cx + dist].forEach(px => {
+                ctx.beginPath(); ctx.arc(px, y, 3, 0, Math.PI * 2);
+                ctx.globalAlpha = 0.5; ctx.fill();
+            });
+        });
+        ctx.restore();
+    }
+
+    $('btnCriarCard').addEventListener('click', () => {
+        if (!versiculoSelecionado.numero) return;
+        fecharPopover();
+        $('modalCardOverlay').classList.add('visivel');
+        gerarCardCanvas();
+    });
+
+    $('btnFecharModalCard').addEventListener('click', () => {
+        $('modalCardOverlay').classList.remove('visivel');
+    });
+
+    $('modalCardOverlay').addEventListener('click', (e) => {
+        if (e.target === $('modalCardOverlay')) $('modalCardOverlay').classList.remove('visivel');
+    });
+
+    document.querySelectorAll('.btn-layout').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.btn-layout').forEach(b => b.classList.remove('ativo'));
+            btn.classList.add('ativo');
+            cardLayoutAtual = btn.dataset.layout;
+            gerarCardCanvas();
+        });
+    });
+
+    document.querySelectorAll('.btn-estilo').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.btn-estilo').forEach(b => b.classList.remove('ativo'));
+            btn.classList.add('ativo');
+            cardEstiloAtual = btn.dataset.estilo;
+            gerarCardCanvas();
+        });
+    });
+
+    $('btnBaixarCard').addEventListener('click', () => {
+        const canvas = $('canvasVersiculo');
+        const livroNome = livrosDisponiveis[selLivro.value]?.nome || 'versiculo';
+        const ref = `${livroNome}_${selCapitulo.value}_${versiculoSelecionado.numero}`.replace(/\s/g,'_');
+        const link = document.createElement('a');
+        link.download = `card_biblia_${ref}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+        mostrarToast("Imagem salva com sucesso! 🎉");
+    });
+
+    $('btnToggleAnotacoes').addEventListener('click', () => {
+        if (!selCapitulo.value) { mostrarToast("Escolha um capítulo primeiro."); return; }
+        areaAnotacoes.classList.toggle('visivel');
+    });
+
+    textoAnotacoes.addEventListener('input', () => {
+        if (!selCapitulo.value) return;
+        const chave = `nota_${selLivro.value}_${selCapitulo.value}`;
+        localStorage.setItem(chave, textoAnotacoes.value);
+    });
+
+    function carregarAnotacoesDoCapitulo() {
+        const chave = `nota_${selLivro.value}_${selCapitulo.value}`;
+        textoAnotacoes.value = localStorage.getItem(chave) || "";
+    }
+
+    $('btnExecutarBusca').addEventListener('click', () => executarPesquisaCompleta());
+    $('txtBusca').addEventListener('keydown', (e) => { if (e.key === 'Enter') executarPesquisaCompleta(); });
+
+    async function executarPesquisaCompleta() {
+        if (buscaEmAndamento) return;
+        const termo = $('txtBusca').value.trim().toLowerCase();
+        const listaResultados = $('resultadosBusca');
+        listaResultados.innerHTML = "";
+
+        if (termo.length < 3) {
+            listaResultados.innerHTML = "<p style='font-size:0.8rem; opacity:0.7;'>Digite pelo menos 3 caracteres...</p>";
+            return;
+        }
+
+        buscaEmAndamento = true;
+        const btnBusca = $('btnExecutarBusca');
+        btnBusca.classList.add('btn-carregando');
+        btnBusca.innerHTML = '<span class="spinner-pequeno"></span>';
+        listaResultados.innerHTML = "<p style='font-size:0.8rem; color:var(--texto-dourado);'>Pesquisando nos livros... Aguarde.</p>";
+        let ocorrencias = 0;
+
+        for (let i = 0; i < livrosDisponiveis.length; i++) {
+            const livro = livrosDisponiveis[i];
+            try {
+                const arquivoCodificado = encodeURIComponent(livro.arquivo);
+                const response = await fetch(`livros/${arquivoCodificado}`);
+                if (!response.ok) continue;
+                const dados = await response.json();
+
+                let capitulosLista = [];
+                if (Array.isArray(dados)) {
+                    let primeiro = dados[0];
+                    if (primeiro && typeof primeiro === 'object' && !Array.isArray(primeiro) && (primeiro.chapter || primeiro.capitulo || primeiro.number || primeiro.numero)) {
+                        capitulosLista = dados;
+                    } else {
+                        dados.forEach((capVersos, idx) => { capitulosLista.push({ numero: idx + 1, versiculos: capVersos }); });
+                    }
+                } else if (dados && typeof dados === 'object') {
+                    let c = dados.chapters || dados.capitulos;
+                    if (c && Array.isArray(c)) {
+                        if (Array.isArray(c[0])) {
+                            c.forEach((capVersos, idx) => { capitulosLista.push({ numero: idx + 1, versiculos: capVersos }); });
+                        } else { capitulosLista = c; }
+                    } else {
+                        Object.keys(dados).forEach(key => { if (!isNaN(key)) capitulosLista.push({ numero: parseInt(key), versiculos: dados[key] }); });
+                    }
+                }
+
+                capitulosLista.forEach(capObj => {
+                    let capNum = capObj.numero || capObj.chapter || capObj.number || 1;
+                    let versosDados = capObj.versiculos || capObj.verses || capObj.text || capObj.texto || capObj;
+                    
+                    if (Array.isArray(versosDados)) {
+                        versosDados.forEach((verso, vIdx) => {
+                            let txt = typeof verso === 'object' ? (verso.texto || verso.text || verso.value) : verso;
+                            let vNum = typeof verso === 'object' ? (verso.numero || verso.verse || verso.num || vIdx+1) : vIdx+1;
+                            txt = sanitizarTexto(txt);
+                            if (txt && txt.toLowerCase().includes(termo)) {
+                                ocorrencias++;
+                                if (ocorrencias <= 40) renderizarResultadoItem(livro.nome, i, capNum, vNum, txt, termo);
+                            }
+                        });
+                    } else if (versosDados && typeof versosDados === 'object') {
+                        Object.keys(versosDados).forEach(vNum => {
+                            let verso = versosDados[vNum];
+                            let txt = typeof verso === 'object' ? (verso.texto || verso.text || verso.value) : verso;
+                            txt = sanitizarTexto(txt);
+                            if (txt && txt.toLowerCase().includes(termo)) {
+                                ocorrencias++;
+                                if (ocorrencias <= 40) renderizarResultadoItem(livro.nome, i, capNum, vNum, txt, termo);
+                            }
+                        });
+                    }
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        if (ocorrencias === 0) {
+            listaResultados.innerHTML = "<p style='font-size:0.8rem; opacity:0.7;'>Nenhum resultado encontrado.</p>";
+        } else {
+            const msg = document.createElement('p');
+            msg.style.cssText = "font-size:0.7rem; opacity:0.6; font-weight:700; text-transform:uppercase; margin-bottom: 6px;";
+            msg.textContent = `Resultados (${Math.min(ocorrencias, 40)} de ${ocorrencias})`;
+            listaResultados.insertBefore(msg, listaResultados.firstChild);
+        }
+
+        buscaEmAndamento = false;
+        btnBusca.classList.remove('btn-carregando');
+        btnBusca.innerHTML = '🔍';
+    }
+
+    function renderizarResultadoItem(livroNome, livroIdx, cap, verso, texto, termo) {
+        const item = document.createElement('div');
+        item.className = 'resultado-item';
+        const regex = new RegExp(`(${termo})`, 'gi');
+        const textoMarcado = texto.replace(regex, '<mark>$1</mark>');
+        item.innerHTML = `<span class="ref">${livroNome} ${cap}:${verso}</span><p>${textoMarcado}</p>`;
+        item.addEventListener('click', () => {
+            selLivro.value = livroIdx;
+            selLivro.dispatchEvent(new Event('change'));
+            setTimeout(() => { selCapitulo.value = cap; exibirCapitulo(); fecharPaineis(); }, 50);
+        });
+        $('resultadosBusca').appendChild(item);
+    }
+
+    $('btnMenu').addEventListener('click', () => abrirPainel('overlayBiblioteca'));
+    $('btnConfig').addEventListener('click', () => abrirPainel('overlayConfig'));
+    $('btnBusca').addEventListener('click', () => abrirPainel('overlayBusca'));
+
+    function abrirPainel(id) { fecharPaineis(); $(id).classList.add('visivel'); }
+    function fecharPaineis() { document.querySelectorAll('.painel-overlay').forEach(p => p.classList.remove('visivel')); }
+    document.querySelectorAll('.painel-overlay').forEach(p => { p.addEventListener('click', (e) => { if(e.target === p) fecharPaineis(); }); });
+    document.addEventListener('click', (e) => { if(!popoverAcoes.contains(e.target) && !e.target.classList.contains('num')) fecharPopover(); });
+
+    const rangeFonte = $('rangeTamanhoFonte');
+    rangeFonte.addEventListener('input', (e) => {
+        $('indicadorTamanho').textContent = e.target.value + 'px';
+        document.querySelectorAll('.versiculo .texto').forEach(t => t.style.fontSize = e.target.value + 'px');
+        localStorage.setItem('cfg_tamanho_f', e.target.value);
+    });
+    $('selFonte').addEventListener('change', (e) => {
+        document.querySelectorAll('.versiculo .texto').forEach(t => t.style.fontFamily = e.target.value);
+        localStorage.setItem('cfg_familia_f', e.target.value);
+    });
+    $('selEspacamento').addEventListener('change', (e) => {
+        document.querySelectorAll('.versiculo').forEach(v => v.style.lineHeight = e.target.value);
+        localStorage.setItem('cfg_espacamento_l', e.target.value);
+    });
+    $('chkOcultarNumero').addEventListener('change', (e) => {
+        document.querySelectorAll('.versiculo .num').forEach(n => n.style.display = e.target.checked ? 'none' : 'inline-block');
+        localStorage.setItem('cfg_ocultar_n', e.target.checked ? 'Y' : 'N');
+    });
+
+    const selTema = $('selTema');
+    selTema.addEventListener('change', (e) => { aplicarTemaCentral(e.target.value); });
+
+    function aplicarTemaCentral(tema) {
+        document.documentElement.setAttribute('data-tema', tema);
+        localStorage.setItem('cfg_tema_atual', tema);
+        const secaoCustom = $('secaoCoresPersonalizadas');
+        if (tema === 'personalizado') {
+            secaoCustom.style.display = 'grid';
+            injetarCoresCustomizadasEcra();
+        } else {
+            secaoCustom.style.display = 'none';
+            document.documentElement.style.removeProperty('--bg-body');
+            document.documentElement.style.removeProperty('--gradiente-body');
+            document.documentElement.style.removeProperty('--bg-principal');
+            document.documentElement.style.removeProperty('--bg-card');
+            document.documentElement.style.removeProperty('--texto-primario');
+            document.documentElement.style.removeProperty('--texto-dourado');
+        }
+    }
+
+    const colorPickers = ['corFundo', 'corCard', 'corTexto', 'corDestaque'];
+    colorPickers.forEach(id => { $(id).addEventListener('input', () => { if(selTema.value === 'personalizado') injetarCoresCustomizadasEcra(); }); });
+
+    function injetarCoresCustomizadasEcra() {
+        const f = $('corFundo').value, c = $('corCard').value, t = $('corTexto').value, d = $('corDestaque').value;
+        // Criar gradiente suave a partir da cor de fundo
+        const corFundoRgb = hexParaRgb(f);
+        const corClara = `rgba(${corFundoRgb.r + 20}, ${corFundoRgb.g + 20}, ${corFundoRgb.b + 20}, 1)`;
+        const gradiente = `linear-gradient(160deg, ${f} 0%, ${corClara} 50%, ${f} 100%)`;
+        document.documentElement.style.setProperty('--gradiente-body', gradiente);
+        document.documentElement.style.setProperty('--bg-body', f);
+        document.documentElement.style.setProperty('--bg-principal', c + 'cc');  // sufixo padronizado cc (80% opacidade)
+        document.documentElement.style.setProperty('--bg-card', c + '80');
+        document.documentElement.style.setProperty('--bg-header', c + 'b3');
+        document.documentElement.style.setProperty('--bg-select', c + 'cc');
+        document.documentElement.style.setProperty('--texto-primario', t);
+        document.documentElement.style.setProperty('--texto-dourado', d);
+        document.documentElement.style.setProperty('--dourado-claro', d);
+        document.documentElement.style.setProperty('--borda', d + '55');
+        localStorage.setItem('cfg_custom_fundo', f); localStorage.setItem('cfg_custom_card', c); localStorage.setItem('cfg_custom_texto', t); localStorage.setItem('cfg_custom_destaque', d);
+    }
+
+    // Função auxiliar para converter hex para RGB
+    function hexParaRgb(hex) {
+        let r = parseInt(hex.slice(1,3), 16);
+        let g = parseInt(hex.slice(3,5), 16);
+        let b = parseInt(hex.slice(5,7), 16);
+        return { r, g, b };
+    }
+
+    function carregarConfiguracoesEtemas() {
+        const sz = localStorage.getItem('cfg_tamanho_f'); if(sz) { rangeFonte.value = sz; $('indicadorTamanho').textContent = sz + 'px'; }
+        const ff = localStorage.getItem('cfg_familia_f'); if(ff) $('selFonte').value = ff;
+        const lh = localStorage.getItem('cfg_espacamento_l'); if(lh) $('selEspacamento').value = lh;
+        const hidN = localStorage.getItem('cfg_ocultar_n'); if(hidN) $('chkOcultarNumero').checked = (hidN === 'Y');
+        if(localStorage.getItem('cfg_custom_fundo')) $('corFundo').value = localStorage.getItem('cfg_custom_fundo');
+        if(localStorage.getItem('cfg_custom_card')) $('corCard').value = localStorage.getItem('cfg_custom_card');
+        if(localStorage.getItem('cfg_custom_texto')) $('corTexto').value = localStorage.getItem('cfg_custom_texto');
+        if(localStorage.getItem('cfg_custom_destaque')) $('corDestaque').value = localStorage.getItem('cfg_custom_destaque');
+        const tm = localStorage.getItem('cfg_tema_atual') || 'escuro'; selTema.value = tm; aplicarTemaCentral(tm);
+    }
+
+    function mostrarToast(txt) { const t = $('toastInfo'); t.textContent = txt; t.classList.add('visivel'); setTimeout(() => t.classList.remove('visivel'), 2500); }
+</script>
+</body>
+</html>
